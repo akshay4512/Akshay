@@ -1,0 +1,39 @@
+:root{--bg:#1b0f33;--panel:#29184b;--violet:#8b5cf6;--lilac:#d8c7ff;--text:#f6f2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.1;margin:0 0 12px}h1{font-size:clamp(2.6rem,8vw,5.5rem)}h2{font-size:2rem}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--violet);display:flex;gap:18px;flex-wrap:wrap;padding:12px 6vw;z-index:2}nav a{color:var(--lilac);text-decoration:none}nav button{margin-left:auto}
+section,header{padding:56px 6vw}header{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}header>div:first-child{flex:1 1 320px}
+p{white-space:pre-line;max-width:65ch}a{color:var(--lilac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:24px}
+article{background:var(--panel);border-radius:6px;padding:16px}article video,article img,model-viewer{width:100%;height:240px;object-fit:contain;background:#120924}
+button,input,textarea,select{font:inherit;border-radius:6px;padding:10px 14px;border:1px solid var(--violet)}
+button{background:var(--violet);color:#fff;cursor:pointer}button.alt{background:transparent}input,textarea,select{width:100%;background:#120924;color:var(--text);margin-bottom:10px}
+:focus-visible{outline:3px solid var(--lilac)}.box{max-width:400px;margin:8vh auto;padding:24px;background:var(--panel);border-radius:12px}
+.rig{width:220px;height:260px;position:relative;margin:auto}.bone{position:absolute;bottom:0;left:104px;width:12px;height:90px;background:var(--violet);border-radius:8px;transform-origin:50% 100%;animation:sway 3s ease-in-out infinite alternate}.bone .bone{bottom:100%;left:0;height:80px}
+.bone:after{content:"";position:absolute;top:-11px;left:-5px;width:18px;height:18px;border:3px solid var(--lilac);border-radius:50%}
+@keyframes sway{from{rotate:-18deg}to{rotate:18deg}}@media(prefers-reduced-motion:reduce){.bone{animation:none}html{scroll-behavior:auto}}
+
+/* Gallery tiles and full view */
+.tile{display:block;padding:16px;background:var(--panel);color:var(--text);text-decoration:none;cursor:pointer;border:1px solid #8b5cf666;border-radius:16px;box-shadow:0 12px 36px #8b5cf630}.tile:hover{border-color:var(--lilac)}
+.tile img,.tile video,.tile model-viewer{width:100%;height:240px;object-fit:contain;background:#120924}.tile>:not(h3){pointer-events:none}.tile h3{margin:12px 0 0;color:var(--lilac)}
+.full{display:flex;flex-wrap:wrap;gap:32px;align-items:center}.full>:first-child:not(:last-child){flex:3 1 420px;min-width:0}.full>:last-child{flex:2 1 260px}
+.full img,.full video{width:100%;max-height:72vh;object-fit:contain}.full model-viewer{height:65vh}
+.full p{padding-left:16px;border-left:3px solid var(--violet)}
+#work{padding:32px 6vw}#work h1{font-size:clamp(2rem,4vw,3.2rem)}
+#save{position:fixed;right:24px;bottom:24px;z-index:3;padding:14px 40px;box-shadow:0 8px 30px #000a}
+
+/* Theme matched to the background video: black, violet waves, cyan bubbles */
+:root{--bg:#05020c;--panel:#140a26b8;--violet:#a855f7;--lilac:#dcc2ff;--cyan:#67d8ff}
+html{background:var(--bg)}body{background:transparent}
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;pointer-events:none}
+nav{background:#05020cb0;backdrop-filter:blur(12px);border-bottom-color:#a855f755}nav a:hover{color:var(--cyan)}
+header{min-height:85vh}
+h1,h2{text-shadow:0 0 28px #a855f7aa}
+h2{display:flex;align-items:center;gap:18px}h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan),transparent)}
+.tile,.box,article,.full{background:var(--panel);backdrop-filter:blur(10px);border:1px solid #a855f74d;border-radius:18px}
+.tile:hover{border-color:var(--cyan);box-shadow:0 0 34px #67d8ff55}.tile h3{color:var(--lilac)}
+.full{padding:24px}
+button{background:linear-gradient(120deg,#7c3aed,#a855f7);border-radius:30px}button.alt{background:#05020c99}
+input,textarea,select{background:#05020ccc}
+.bone{background:linear-gradient(var(--cyan),var(--violet));box-shadow:0 0 18px #a855f7}.bone:after{border-color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){.bg{display:none}html{background:var(--bg) url(media/bg.jpg) center/cover fixed}}
